@@ -1,0 +1,17 @@
+{
+  "question": "sales by region",
+  "orders": [
+    {
+      "region": "East",
+      "amount": 100
+    },
+    {
+      "region": "West",
+      "amount": 50
+    },
+    {
+      "region": "East",
+      "amount": 25
+    }
+  ]
+}

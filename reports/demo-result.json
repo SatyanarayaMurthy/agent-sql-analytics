@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "intent",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "validate",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "query",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "reconcile",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "explain",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "question": "sales by region",
+      "orders": [
+        {
+          "region": "East",
+          "amount": 100
+        },
+        {
+          "region": "West",
+          "amount": 50
+        },
+        {
+          "region": "East",
+          "amount": 25
+        }
+      ]
+    },
+    "intent": "region",
+    "validate": [
+      {
+        "region": "East",
+        "amount": 100
+      },
+      {
+        "region": "West",
+        "amount": 50
+      },
+      {
+        "region": "East",
+        "amount": 25
+      }
+    ],
+    "query": {
+      "sql": "SELECT region, SUM(amount) AS revenue, COUNT(*) AS orders FROM orders GROUP BY region ORDER BY revenue DESC, region",
+      "rows": [
+        {
+          "region": "East",
+          "revenue": 125.0,
+          "orders": 2
+        },
+        {
+          "region": "West",
+          "revenue": 50.0,
+          "orders": 1
+        }
+      ],
+      "abstained": false
+    },
+    "reconcile": {
+      "expected": 175,
+      "actual": 175.0,
+      "pass": true
+    },
+    "explain": {
+      "result": {
+        "sql": "SELECT region, SUM(amount) AS revenue, COUNT(*) AS orders FROM orders GROUP BY region ORDER BY revenue DESC, region",
+        "rows": [
+          {
+            "region": "East",
+            "revenue": 125.0,
+            "orders": 2
+          },
+          {
+            "region": "West",
+            "revenue": 50.0,
+            "orders": 1
+          }
+        ],
+        "abstained": false
+      },
+      "validated": true,
+      "note": "Only approved aggregate templates are executed; no arbitrary SQL."
+    }
+  }
+}
